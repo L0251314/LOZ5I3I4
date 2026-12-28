@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LOZ5I3I4　·　MK3 台架记录</title>
+<style>
+:root{color-scheme:dark;--ink:#0b0e13;--card:#141921;--line:#2d3641;--t:#f0f4f9;--sub:#a6b5c4;--hot:#ff763f;--mint:#68e5bb;--red:#ff8983}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--t);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:0 36px 54px}header,.row,.flex,nav,.brand,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid var(--line)}.brand{font:italic 900 23px Arial;letter-spacing:-.8px;gap:13px}
+.brand:before{content:"";width:34px;height:21px;background:linear-gradient(90deg,var(--hot) 0 30%,transparent 30% 40%,var(--hot) 40%);transform:skew(-29deg)}
+.code,small,.kicker,code{font-family:Consolas,"Courier New",monospace;font-weight:600;font-size:12px;letter-spacing:.8px}.code,small,.sub,footer{color:var(--sub)}
+.kicker{color:var(--hot);letter-spacing:2px}h1{font-size:clamp(29px,4vw,45px);line-height:1.2;margin:15px 0}h2{font-size:20px;margin:0 0 6px}p{margin:6px 0 10px}a{color:#ffae87;text-decoration:none}a:hover{text-decoration:underline}nav{font-size:14px;gap:21px;flex-wrap:wrap}nav a{color:var(--sub)}
+.intro{display:grid;grid-template-columns:1.25fr .88fr;gap:36px;padding:36px 0 30px;align-items:center}.intro p{max-width:550px}
+.panel{padding:23px 25px;background:var(--card);border:1px solid var(--line);border-radius:17px}.notice{font-size:14px;color:#ffbd9e;border-left:3px solid var(--hot);padding:3px 13px;margin:18px 0 0}
+code{word-break:break-all;font-weight:400;font-size:12px;display:block;letter-spacing:0;color:#c3ceda}
+button,.button{background:#232c37;color:#ecf2fa;border:1px solid #34404d;cursor:pointer;font:inherit;font-weight:600;border-radius:10px;line-height:1.35;padding:10px 16px;display:inline-block;text-align:center}
+button:hover,.button:hover{filter:brightness(1.18)}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.button:focus-within{outline:2px solid var(--hot);outline-offset:3px}
+.primary{color:#201106;background:var(--hot);border-color:transparent}.button{margin:12px 0 1px;position:relative}.button input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#verify{font-size:14px;margin-top:10px;min-height:24px}.pass{color:var(--mint)}.fail{color:var(--red)}
+.get{font-size:13px;line-height:1.6}.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+label span{display:block;color:var(--sub);font-size:13px;margin-bottom:6px}textarea,input[type=text],select{color:var(--t);background:#0f141b;border:1px solid #34404d;font:inherit;border-radius:9px;padding:9px 12px;width:100%;max-width:100%}
+textarea{min-height:86px;display:block;resize:vertical}select{width:115px;flex-shrink:0;cursor:pointer}select[data-v="正常"]{color:var(--mint);border-color:#37675a}select[data-v="异常"]{color:var(--red);border-color:#834343}
+.row{padding:16px 0;border-top:1px solid var(--line)}.desc{font-size:14px;color:var(--sub);margin-top:3px}strong{font-size:16px}em{font:600 13px Consolas,monospace;color:var(--hot);display:inline-block;width:28px}
+meter,progress{display:block;width:100%;margin:15px 0 21px;height:5px;border:none;accent-color:var(--hot)}progress::-webkit-progress-bar{background:#2b3540;border-radius:8px}progress::-webkit-progress-value{background:var(--hot);border-radius:8px}
+#stat{font-size:13px;letter-spacing:.2px}.buttons{display:flex;gap:10px;flex-wrap:wrap}.actions{margin-top:18px;flex-wrap:wrap}footer{font-size:13px;padding-top:22px;flex-wrap:wrap}
+@media(max-width:810px){main{padding:0 18px 30px}.intro{grid-template-columns:1fr;gap:18px;padding-top:25px}.panel{padding:18px}header{height:auto;padding:18px 0;flex-wrap:wrap;gap:10px}nav{gap:14px}.row{align-items:flex-start}select{width:102px;padding:9px}.readings{grid-template-columns:1fr}.flex{flex-wrap:wrap}.brand{font-size:19px}.code{font-size:11px}h2{font-size:18px}}
+@media print{body,.panel,select,textarea,input[type=text]{background:white;color:#101417}.sub,.desc,small,.code,label span{color:#38404a}.row{break-inside:avoid}nav,.buttons,.button{display:none}main{padding:0}.panel{border:0}}
+</style>
+<main>
+<header><div class="brand">LOZ5I3I4</div><div class="code">TX16S MK3　/　0.5.0 RC3</div><nav><a href="真机测试与恢复.md">刷写指南</a><a href="../支持范围.md">BF 支持范围</a><a href="参数索引.html">参数索引</a></nav></header>
+<section class="intro">
+<div><div class="kicker">01　/　BENCH ONLY</div><h1>刷写前，先验包。</h1>
+<p class="sub">选择电脑上的 UF2 文件，核对完整内容。页面只在本机读取选中的文件，不会刷写或连接设备。</p>
+<p class="notice">实机射频和失控保护尚待验证。刷写会覆盖主程序和引导程序。RC3 仅供拆桨台架验证。</p></div>
+<div class="panel"><div class="flex"><h2>核对固件</h2><small>SHA-256</small></div>
+<p class="get">LOZ5I3I4-MK3-RC3-EXPERIMENTAL.uf2</p><code id="digest">daff5633ec5b90047a28e5979cfbd0754ba83d1cc7122b6f12c8e5566b8687fe</code>
+<label class="button primary">选择本地 UF2<input id="file" type="file" accept=".uf2" aria-label="选择本地 UF2"></label>
+<div id="verify" class="sub" role="status">尚未核对　·　11,930,112 字节</div></div>
+</section>
+<section class="panel">
+<div class="flex"><div><div class="kicker">02　/　CHECKLIST</div><h2>全拆桨台架记录</h2></div><div id="stat" role="status"></div></div>
+<progress id="bar" max="12" value="0" aria-label="已记录的项目"></progress>
+<div class="readings">
+<label><span>飞控与固件</span><input type="text" maxlength="72" placeholder="型号 / BF 版本"></label>
+<label><span>接收机</span><input type="text" maxlength="72" placeholder="型号 / ELRS 版本"></label>
+<label><span>遥测设置</span><input type="text" maxlength="72" placeholder="包率 / 遥测比例"></label></div>
+<div id="rows"></div>
+<label><span>复现步骤与异常现象</span><textarea maxlength="1800" placeholder="例如进入哪个菜单、等待了多久、通道是否还响应、何时恢复。无需填写序列号、绑定短语或坐标。"></textarea></label>
+<div class="flex actions"><div id="outcome" role="status"></div><div class="buttons"><button id="save">保存文本记录</button><button id="copy" class="primary">复制反馈</button></div></div>
+<div id="msg" role="status" class="desc"></div>
+</section>
+<footer><span>关闭前请保存记录。页面不上传、不自动保留填写内容。</span><a href="验证记录.md">查看电脑端验证结果　↗</a></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const checks=[
+['备份与断电','核对本机原厂 UF2、数据和校验值。飞行器断电，螺旋桨全部拆下。'],
+['开机与设置','核对版本、模型、摇杆校准、油门与开关警告、内置 CRSF。'],
+['遥控器通道','飞机继续断电。检查 CH1–4 的方向和行程，核对实际解锁来源、通道映射和全部开关。'],
+['飞控端通道','保持禁止解锁。在官方 BF 接收机和模式页对照主通道、AUX、模式和解锁条件。'],
+['首页真实遥测','核对电压、LQ、RSSI、模式和接收机可用数据，留意异常冻结。'],
+['无线 BF 读取','低油门，确认未解锁，按 TELE。核对飞控版本、MSP 和配置组。返回后检查首页联动。'],
+['模式与拨杆识别','仅观察。确认识别的是预期 AUX，核对已有范围和保护状态。退出草稿，不动解锁开关。'],
+['串口分配','与已备份的端口表对照。检查接收机、USB 和空闲端口，取消编辑，不移除现用外设。'],
+['桌面切换','SYS → 标准桌面。点底部「返回 LOZ5I3I4」回首页，再试拖动、返回和长按 TELE。'],
+['配置组与参数','检查 PID、Rates 及当前参数，核对单位和上下限。此项无需切换组。'],
+['受控写入与恢复','仅在已备份的独立测试飞控上验证可逆显示项。记录临时回读、保存、重启复核和恢复原值。未做填未检查。'],
+['失控与恢复','按 BF 官方指引进行拆桨失控验证。记录失联、重连、模式和错误提示。'],
+['重复运行','多次重启、进出菜单并连续观察通道。记录异常延迟、重启或误动。']];
+let verified=false,number=0;
+const picks=checks.map(([title,help],n)=>{
+ const row=document.createElement("div");row.className="row";row.innerHTML='<div><strong><em>'+String(n+1).padStart(2,'0')+'</em>'+title+'</strong><div class="desc">'+help+'</div></div>';
+ const select=document.createElement('select');select.setAttribute("aria-label",title);
+ for(let t of ["未检查","正常","异常","不适用"])select.add(new Option(t,t));
+ row.append(select);$('rows').append(row);select.addEventListener("change",update);return select;
+});
+function update(){
+ const count=picks.filter(s=>s.selectedIndex>0).length,bad=picks.filter(s=>s.selectedIndex===2).length;
+ picks.forEach(s=>s.dataset.v=s.value);
+ $('stat').textContent='已记录 '+count+' / '+checks.length+'　·　异常 '+bad;$('bar').value=count;
+ $('outcome').textContent=bad?'有异常，停止试验，保持拆桨。':count===checks.length?'记录完成。仅代表台架观察，不代表适航。':'保持拆桨，逐项记录。';
+ $('outcome').className=bad?'fail':'sub';$('msg').textContent='';
+}
+function status(s,kind='sub'){$('verify').textContent=s;$('verify').className=kind}
+$('file').onchange=async e=>{
+ const id=++number,f=e.target.files[0];verified=false;$('msg').textContent='';
+ if(!f){status('没有选中文件');return}
+ if(f.size!==11930112){status('文件大小不符，请勿刷入。','fail');return}
+ try{
+  status('正在本地核对…');
+  const hash=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());
+  if(id!==number)return;
+  const actual=Array.from(new Uint8Array(hash),i=>i.toString(16).padStart(2,'0')).join('');
+  verified=actual===$('digest').textContent.trim();
+  status(verified?'内容与 RC3 一致。仅限拆桨台架。':'内容不符，请勿刷入。',verified?'pass':'fail');
+ }catch(err){if(id===number)status('核对失败。请用 PowerShell 的 Get-FileHash 检查。','fail')}
+};
+function feedback(){
+ const rows=['LOZ5I3I4　0.5.0 RC3 · TX16S MK3　拆桨台架记录',new Date().toLocaleString('zh-CN'),'文件核对　'+(verified?'与 RC3 一致':'未确认')];
+ for(const i of document.querySelectorAll('input[type=text],textarea'))if(i.value.trim())rows.push(i.previousElementSibling.textContent+'　'+i.value.trim());
+ picks.forEach((s,i)=>rows.push(s.value+'　'+checks[i][0]));
+ rows.push('仅记录台架观察。未据此证明适航。');return rows.join('\n');
+}
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob(['\ufeff',feedback()],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement("a");a.href=url;a.download="LOZ5I3I4-MK3-RC3-台架记录.txt";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);$('msg').textContent='已请求保存，请检查浏览器的下载位置。';
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(feedback());$('msg').textContent='已复制。发送前请核对内容。'}catch{$('msg').textContent='此浏览器不允许直接复制，请选择保存文本记录。'}};
+update();
+</script></html>
