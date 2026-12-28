@@ -1,0 +1,11 @@
+{
+  "name": "loz5i3i4-ui",
+  "version": "0.5.0-rc.3",
+  "private": true,
+  "scripts": {
+    "art": "node design/art.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

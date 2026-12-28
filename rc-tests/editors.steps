@@ -1,0 +1,16 @@
+wait 1900
+key SYS 100
+tap 105 198
+save general
+tap 53 246
+save audioSettings
+key EXIT 100
+save audioBack
+tap 32 26
+key MODEL 100
+tap 132 206
+save modelsetup
+tap 54 310
+save rfSettings
+key EXIT 90
+save modBack

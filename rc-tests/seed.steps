@@ -1,0 +1,6 @@
+wait 1800
+key EXIT 100
+wait 450
+key EXIT 100
+wait 2100
+save ready
